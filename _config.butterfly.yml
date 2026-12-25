@@ -22,10 +22,16 @@ code_blocks:
   copy: true
   language: true
 
-# 头像（可替换为自己的图片，放到 source/img/ 下）
+# 头像（已替换为自定义头像，位于 source/img/avatar.png）
 avatar:
-  img: /img/butterfly-icon.png
+  img: /img/avatar.png
   effect: false
+
+# 侧栏作者卡片按钮
+aside:
+  card_author:
+    button:
+      link: https://github.com/wxpt2
 
 # 首页封面
 cover:
