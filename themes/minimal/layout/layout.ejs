@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="<%= config.language || 'zh-CN' %>">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="<%= page.description || config.description %>">
+  <title><% if (page.title && page.title !== config.title) { %><%= page.title %> · <% } %><%= config.title %></title>
+  <%- css('css/style.css') %>
+</head>
+<body>
+  <%- partial('partial/header') %>
+  <main class="container">
+    <%- body %>
+  </main>
+  <%- partial('partial/footer') %>
+  <%- js('js/main.js') %>
+</body>
+</html>

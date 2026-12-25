@@ -1,0 +1,63 @@
+<article class="post">
+  <header class="post-header">
+    <div class="post-meta">
+      <time datetime="<%= page.date.toISOString() %>"><%= date(page.date, 'YYYY-MM-DD') %></time>
+      <% if (page.categories && page.categories.length) { %>
+        <span class="dot">·</span>
+        <% page.categories.forEach(function(cat) { %>
+          <a class="category" href="<%= url_for(cat.path) %>"><%= cat.name %></a>
+        <% }) %>
+      <% } %>
+      <span class="dot">·</span>
+      <span>约 <%= strip_html(page.content).replace(/\s/g, '').length %> 字</span>
+    </div>
+    <h1 class="post-title"><%= page.title %></h1>
+    <% if (page.tags && page.tags.length) { %>
+      <div class="tags">
+        <% page.tags.forEach(function(tag) { %>
+          <a class="tag" href="<%= url_for(tag.path) %>">#<%= tag.name %></a>
+        <% }) %>
+      </div>
+    <% } %>
+  </header>
+
+  <div class="post-content">
+    <%- page.content %>
+  </div>
+
+  <footer class="post-footer">
+    <% if (page.prev || page.next) { %>
+      <nav class="post-nav" aria-label="上下篇">
+        <% if (page.prev) { %>
+          <a class="post-nav-item" href="<%= url_for(page.prev.path) %>">
+            <span class="post-nav-label">← 上一篇</span>
+            <span class="post-nav-title"><%= page.prev.title %></span>
+          </a>
+        <% } %>
+        <% if (page.next) { %>
+          <a class="post-nav-item align-right" href="<%= url_for(page.next.path) %>">
+            <span class="post-nav-label">下一篇 →</span>
+            <span class="post-nav-title"><%= page.next.title %></span>
+          </a>
+        <% } %>
+      </nav>
+    <% } %>
+
+    <% if (theme.giscus && theme.giscus.enable && theme.giscus.repo) { %>
+      <div class="comments" id="giscus"></div>
+      <script src="https://giscus.app/client.js"
+        data-repo="<%= theme.giscus.repo %>"
+        data-repo-id="<%= theme.giscus.repo_id %>"
+        data-category="<%= theme.giscus.category %>"
+        data-category-id="<%= theme.giscus.category_id %>"
+        data-mapping="pathname"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="light"
+        data-lang="zh-CN"
+        crossorigin="anonymous"
+        async></script>
+    <% } %>
+  </footer>
+</article>

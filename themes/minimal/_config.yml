@@ -1,0 +1,21 @@
+# 主题配置
+menu:
+  首页: /
+  归档: /archives/
+  标签: /tags/
+  关于: /about/
+
+# 首页每篇文章显示的摘要字数
+excerpt_length: 120
+
+# 评论（Giscus，基于 GitHub Discussions，纯静态无服务器）
+# 配置方法见 README.md；留空则不显示评论区
+giscus:
+  enable: false
+  repo: ''
+  repo_id: ''
+  category: 'General'
+  category_id: ''
+
+# 页脚额外信息
+footer_note: '用 Hexo 构建 · 纯静态，无服务器'

@@ -1,0 +1,27 @@
+<article class="post-card">
+  <div class="post-meta">
+    <time datetime="<%= post.date.toISOString() %>"><%= date(post.date, 'YYYY-MM-DD') %></time>
+    <% if (post.categories && post.categories.length) { %>
+      <span class="dot">·</span>
+      <% post.categories.forEach(function(cat) { %>
+        <a class="category" href="<%= url_for(cat.path) %>"><%= cat.name %></a>
+      <% }) %>
+    <% } %>
+  </div>
+  <h2 class="post-title">
+    <a href="<%= url_for(post.path) %>"><%= post.title %></a>
+  </h2>
+  <div class="post-excerpt">
+    <%- post.excerpt || strip_html(post.content).slice(0, theme.excerpt_length || 120) %>
+  </div>
+  <div class="post-card-footer">
+    <% if (post.tags && post.tags.length) { %>
+      <div class="tags">
+        <% post.tags.forEach(function(tag) { %>
+          <a class="tag" href="<%= url_for(tag.path) %>">#<%= tag.name %></a>
+        <% }) %>
+      </div>
+    <% } %>
+    <a class="read-more" href="<%= url_for(post.path) %>">阅读全文 →</a>
+  </div>
+</article>

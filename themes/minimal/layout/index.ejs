@@ -1,0 +1,20 @@
+<div class="page-head">
+  <p class="page-head-desc"><%= config.description %></p>
+</div>
+
+<% if (page.posts && page.posts.length) { %>
+  <div class="post-list">
+    <% page.posts.each(function(post) { %>
+      <%- partial('partial/post-card', { post: post }) %>
+    <% }) %>
+  </div>
+  <% if (page.total > 1) { %>
+    <nav class="pagination" aria-label="分页">
+      <% if (page.prev) { %><a class="page-btn" href="<%= url_for(page.prev_link) %>">← 上一页</a><% } %>
+      <span class="page-num"><%= page.current %> / <%= page.total %></span>
+      <% if (page.next) { %><a class="page-btn" href="<%= url_for(page.next_link) %>">下一页 →</a><% } %>
+    </nav>
+  <% } %>
+<% } else { %>
+  <p class="empty">还没有文章，运行 <code>hexo new post "标题"</code> 开始写作。</p>
+<% } %>

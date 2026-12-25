@@ -1,0 +1,28 @@
+<div class="page-head">
+  <h1 class="page-head-title"><%= page.title || '归档' %></h1>
+  <% if (page.tag) { %><p class="page-head-desc">标签：#<%= page.tag %></p><% } %>
+</div>
+
+<% if (page.posts && page.posts.length) { %>
+  <div class="archive-list">
+    <% let lastYear = ''; %>
+    <% page.posts.each(function(post) { %>
+      <% const y = date(post.date, 'YYYY'); %>
+      <% if (y !== lastYear) { lastYear = y; %>
+        <h2 class="archive-year"><%= y %></h2>
+      <% } %>
+      <div class="archive-item">
+        <time class="archive-date"><%= date(post.date, 'MM-DD') %></time>
+        <a class="archive-title" href="<%= url_for(post.path) %>"><%= post.title %></a>
+      </div>
+    <% }) %>
+  </div>
+<% } else if (site.tags && site.tags.length) { %>
+  <div class="tag-cloud">
+    <% site.tags.sort('name').each(function(tag) { %>
+      <a class="tag-cloud-item" href="<%= url_for(tag.path) %>">#<%= tag.name %><span class="tag-count"><%= tag.length %></span></a>
+    <% }) %>
+  </div>
+<% } else { %>
+  <p class="empty">暂无内容。</p>
+<% } %>

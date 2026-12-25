@@ -1,0 +1,107 @@
+# ==========================================================================
+# Site settings
+# 部署到自己的域名时，把 url 改成 https://your-domain.com
+# ==========================================================================
+title: 拾光手记
+subtitle: 记录技术、思考与日常
+description: 一个用 Hexo 搭建的极简个人博客，无服务器、纯静态、可直接部署。
+keywords: 博客, 技术, 随笔, Hexo
+author: 你的名字
+language: zh-CN
+timezone: Asia/Shanghai
+
+# 站点地址：GitHub Pages 用户站点 https://<用户名>.github.io
+# 本地预览不受影响；如改用自定义域名，把 url 换成该域名即可
+url: https://wxpt2.github.io
+root: /
+permalink: posts/:year/:month/:day/:title.html
+permalink_defaults:
+pretty_urls:
+  trailing_index: true
+  trailing_html: true
+
+# ==========================================================================
+# Directory settings
+# ==========================================================================
+source_dir: source
+public_dir: public
+tag_dir: tags
+archive_dir: archives
+category_dir: categories
+code_dir: downloads/code
+i18n_dir: :lang
+skip_render: []
+
+# ==========================================================================
+# Writing
+# ==========================================================================
+new_post_name: :year-:month-:day-:title.md
+default_layout: post
+titlecase: false
+external_link:
+  enable: true
+  field: site
+  exclude: []
+filename_case: 0
+render_drafts: false
+post_asset_folder: true
+relative_link: false
+future: true
+highlight:
+  enable: true
+  line_number: true
+  auto_detect: false
+  tab_replace: ''
+  wrap: true
+  hljs: false
+prismjs:
+  enable: false
+
+# ==========================================================================
+# Home page settings
+# ==========================================================================
+index_generator:
+  path: ''
+  per_page: 10
+  order_by: -date
+
+# ==========================================================================
+# Category & Tag
+# ==========================================================================
+default_category: uncategorized
+category_map:
+tag_map:
+
+# ==========================================================================
+# Pagination
+# ==========================================================================
+per_page: 10
+pagination_dir: page
+
+# ==========================================================================
+# Extensions
+# ==========================================================================
+theme: butterfly
+
+# ==========================================================================
+# Generator plugins
+# ==========================================================================
+archive_generator:
+  per_page: 20
+  yearly: true
+  monthly: false
+
+tag_generator:
+  per_page: 20
+
+sitemap:
+  path: sitemap.xml
+
+# ==========================================================================
+# Deployment
+# 部署方式见 README.md，支持 GitHub Pages / Cloudflare Pages / 对象存储
+# ==========================================================================
+deploy:
+  type: git
+  repo:
+  branch: gh-pages

@@ -1,0 +1,58 @@
+# Butterfly 主题覆盖配置
+# 仅覆盖需要自定义的项，其余沿用主题默认配置
+# 文档：https://butterfly.js.org/
+
+# 导航栏
+nav:
+  display_title: true
+  display_post_title: true
+  fixed: false
+
+# 菜单
+menu:
+  首页: / || fas fa-home
+  归档: /archives/ || fas fa-archive
+  标签: /tags/ || fas fa-tags
+  关于: /about/ || fas fa-user
+
+# 代码块
+code_blocks:
+  theme: light
+  macStyle: false
+  copy: true
+  language: true
+
+# 头像（可替换为自己的图片，放到 source/img/ 下）
+avatar:
+  img: /img/butterfly-icon.png
+  effect: false
+
+# 首页封面
+cover:
+  index_enable: true
+  aside_enable: true
+  archives_enable: true
+
+# 页脚
+footer:
+  nav:
+  owner:
+    enable: true
+    since: 2026
+  copyright:
+    enable: true
+    version: true
+  custom_text: 用 Hexo + Butterfly 构建 · 纯静态，无服务器
+
+# 搜索（留空以零服务器运行；如需本地搜索可安装 hexo-generator-searchdb 并设为 local_search）
+search:
+  use:
+
+# 评论（留空以零服务器运行；如需评论可设为 Giscus 并填写仓库信息）
+comments:
+  use:
+
+# 深色模式
+darkmode:
+  enable: true
+  button: true
