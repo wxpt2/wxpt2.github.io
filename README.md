@@ -43,6 +43,15 @@ npm run new -- "文章标题"   # 新建文章
 
 若改用自定义域名，把 `_config.yml` 的 `url` 换成你的域名，并在仓库根目录添加 `source/CNAME` 文件（内容为域名）。
 
+**受限网络下的 API 同步**：若本机无法直连 `github.com` 的 Git 传输，可用随附脚本通过 GitHub REST API 提交（需 `repo`、`workflow` 权限的 PAT）：
+
+```bash
+export GITHUB_TOKEN=ghp_xxx
+python scripts/sync_to_github.py "提交说明"
+```
+
+脚本会把所有 Git 跟踪的文件作为一次提交推送到 `main`，自动触发 Pages 重新构建。
+
 ### 方案 B：Cloudflare Pages（国内访问较快，免费额度大）
 
 1. 登录 Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git。
